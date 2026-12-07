@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Wielki portal o polskich pierogach. Historia, przepisy, rodzaje i ciekawostki.">
+<title>PIEROGOWO – Królestwo Pierogów</title>
+
+<style>
+:root {
+  --bg: #fff8ed;
+  --card: #ffffff;
+  --text: #35251e;
+  --accent: #c65d32;
+  --soft: #f5dfc7;
+}
+body.dark {
+  --bg: #211b19;
+  --card: #332925;
+  --text: #fff0df;
+  --accent: #ff9565;
+  --soft: #49382f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: .3s;
+}
+header {
+  background: linear-gradient(120deg,#9d3e22,#e18b4c);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+}
+header h1 { font-size: clamp(38px,7vw,70px); margin: 0; }
+header p { font-size: 19px; }
+nav {
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  box-shadow: 0 3px 12px #0001;
+}
+nav a, button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+nav a:hover, button:hover { opacity: .8; }
+.container { max-width: 1100px; margin: auto; padding: 25px 18px; }
+h2 { color: var(--accent); font-size: 30px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px #0001;
+  transition: .2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card .emoji { font-size: 55px; }
+.card h3 { margin-bottom: 8px; }
+.hero-img {
+  width: 100%;
+  max-height: 390px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+section { padding-top: 20px; }
+input, select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  max-width: 100%;
+}
+.recipe {
+  background: var(--soft);
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+footer {
+  text-align: center;
+  padding: 35px;
+  background: #42271e;
+  color: white;
+  margin-top: 40px;
+}
+.favorite { float: right; background: #d34b60; }
+#result { font-weight: bold; margin-top: 15px; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🥟 PIEROGOWO</h1>
+  <p>Największe królestwo polskich pierogów!</p>
+  <p>Historia • Przepisy • Ciekawostki • Smaki</p>
+  <button onclick="document.getElementById('rodzaje').scrollIntoView()">Odkryj pierogi ↓</button>
+</header>
+
+<nav>
+  <a href="#historia">Historia</a>
+  <a href="#rodzaje">Rodzaje</a>
+  <a href="#przepis">Przepisy</a>
+  <a href="#kalkulator">Kalkulator</a>
+  <a href="#ciekawostki">Ciekawostki</a>
+  <a href="#quiz">Quiz</a>
+  <button onclick="darkMode()">🌙</button>
+</nav>
+
+<main class="container">
+
+<section id="historia">
+  <h2>📜 Historia pierogów</h2>
+  <img class="hero-img"
+  src="https://images.unsplash.com/photo-1587740908075-9e245070dfaa?w=1200"
+  alt="Jedzenie na stole">
+  <p>
+  Pierogi to jedno z najbardziej rozpoznawalnych dań kuchni polskiej.
+  Ich historia jest bardzo długa i wiąże się z tradycjami kulinarnymi
+  Europy Środkowo-Wschodniej i Azji.
+  </p>
+  <p>
+  W Polsce pierogi stały się ważnym elementem kuchni domowej.
+  Przygotowywano je na święta, rodzinne spotkania i uroczystości.
+  Każdy region miał swoje ulubione farsze i sposoby podawania.
+  </p>
+  <p>
+  Dzisiaj pierogi można znaleźć zarówno w domach, jak i restauracjach.
+  Są znane również poza granicami Polski.
+  </p>
+</section>
+
+<section id="rodzaje">
+  <h2>🥟 Rodzaje pierogów</h2>
+  <input id="search" placeholder="Szukaj pierogów..." oninput="searchFood()">
+
+  <div class="grid" id="foodGrid">
+
+    <article class="card">
+      <div class="emoji">🥔</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Ruskie</h3>
+      <p>Farsz z ziemniaków, twarogu i cebuli. Jeden z najbardziej znanych rodzajów.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🥬</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Z kapustą i grzybami</h3>
+      <p>Tradycyjny farsz często podawany podczas Wigilii.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🍒</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Z wiśniami</h3>
+      <p>Słodkie pierogi z owocowym nadzieniem. Pyszne ze śmietaną.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🫐</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Z jagodami</h3>
+      <p>Letni klasyk, często podawany z cukrem i śmietaną.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🥩</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Z mięsem</h3>
+      <p>Farsz z gotowanego mięsa, przypraw i podsmażonej cebuli.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🧀</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Z serem</h3>
+      <p>Słodki farsz z twarogu i cukru waniliowego.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🍄</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Z grzybami</h3>
+      <p>Aromatyczne nadzienie grzybowe z cebulką.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌱</div>
+      <button class="favorite" onclick="fav(this)">♡</button>
+      <h3>Wegańskie</h3>
+      <p>Na przykład z soczewicą, szpinakiem lub warzywami.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="przepis">
+  <h2>👨‍🍳 Przepis na klasyczne pierogi</h2>
+
+  <div class="recipe">
+    <h3>Składniki na około 30 pierogów</h3>
+    <ul>
+      <li>500 g mąki pszennej</li>
+      <li>250 ml ciepłej wody</li>
+      <li>2 łyżki oleju</li>
+      <li>Pół łyżeczki soli</li>
+      <li>250 g twarogu</li>
+      <li>400 g ugotowanych ziemniaków</li>
+      <li>1 cebula</li>
+    </ul>
+
+    <h3>Przygotowanie</h3>
+    <ol>
+      <li>Wsyp mąkę do miski i dodaj sól.</li>
+      <li>Wlej wodę oraz olej.</li>
+      <li>Wyrób elastyczne ciasto.</li>
+      <li>Ugotowane ziemniaki rozgnieć z twarogiem.</li>
+      <li>Dodaj podsmażoną cebulę.</li>
+      <li>Rozwałkuj ciasto i wytnij kółka.</li>
+      <li>Nałóż farsz i dokładnie zlep brzegi.</li>
+      <li>Gotuj w osolonej wodzie do wypłynięcia i jeszcze przez około 2–3 minuty.</li>
+    </ol>
+    <p>Gotowe! Smacznego! 😋</p>
+  </div>
+</section>
+
+<section id="kalkulator">
+  <h2>🧮 Kalkulator składników</h2>
+  <div class="card">
+    <p>Ile pierogów chcesz przygotować?</p>
+    <input type="number" id="amount" value="30" min="1" max="1000">
+    <button onclick="calculate()">Oblicz składniki</button>
+    <div id="result"></div>
+  </div>
+</section>
+
+<section id="ciekawostki">
+  <h2>🤯 Ciekawostki o pierogach</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🌍 Popularność</h3>
+      <p>Pierogi są znane w wielu krajach, choć różnią się nazwami i farszami.</p>
+    </div>
+    <div class="card">
+      <h3>🎄 Wigilia</h3>
+      <p>Pierogi z kapustą i grzybami są popularną potrawą wigilijną.</p>
+    </div>
+    <div class="card">
+      <h3>🍓 Na słodko</h3>
+      <p>Można je przygotowywać z truskawkami, jagodami, serem i innymi dodatkami.</p>
+    </div>
+    <div class="card">
+      <h3>🔥 Smażone</h3>
+      <p>Ugotowane pierogi można później podsmażyć na patelni.</p>
+    </div>
+    <div class="card">
+      <h3>🥟 Różne kształty</h3>
+      <p>W zależności od regionu i rodzaju farszu pierogi mogą wyglądać inaczej.</p>
+    </div>
+    <div class="card">
+      <h3>👨‍👩‍👧‍👦 Rodzinne gotowanie</h3>
+      <p>Lepienie pierogów to dla wielu rodzin tradycyjna wspólna aktywność.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>🧠 Quiz pierogowy</h2>
+  <div class="card">
+    <h3>1. Z czego robi się farsz do pierogów ruskich?</h3>
+    <button onclick="answer(false)">Z truskawek</button>
+    <button onclick="answer(true)">Z ziemniaków i twarogu</button>
+    <button onclick="answer(false)">Z czekolady</button>
+    <p id="quizResult"></p>
+    <button onclick="resetQuiz()">Spróbuj ponownie</button>
+  </div>
+</section>
+
+<section>
+  <h2>❤️ Twoje ulubione pierogi</h2>
+  <div class="card">
+    <p>Kliknij serduszko przy wybranym rodzaju pierogów, aby oznaczyć go jako ulubiony!</p>
+    <p>Możesz też przeszukiwać rodzaje za pomocą wyszukiwarki.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🥟 PIEROGOWO</h2>
+  <p>Stworzone z miłości do pierogów.</p>
+  <p>© 2026 PIEROGOWO | Wszystkie prawa zastrzeżone</p>
+  <p>Najlepszy portal dla prawdziwych fanów pierogów!</p>
+</footer>
+
+<script>
+function darkMode() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "darkMode",
+    document.body.classList.contains("dark")
+  );
+}
+
+if (localStorage.getItem("darkMode") === "true") {
+  document.body.classList.add("dark");
+}
+
+function fav(button) {
+  button.textContent =
+    button.textContent === "♡" ? "♥" : "♡";
+}
+
+function searchFood() {
+  const value = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll("#foodGrid .card").forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(value)
+      ? "" : "none";
+  });
+}
+
+function calculate() {
+  const amount = Number(document.getElementById("amount").value);
+  const result = document.getElementById("result");
+
+  if (!Number.isInteger(amount) || amount < 1 || amount > 1000) {
+    result.textContent = "Podaj liczbę od 1 do 1000.";
+    return;
+  }
+
+  const ratio = amount / 30;
+
+  result.innerHTML = `
+    <h3>Składniki na ${amount} pierogów:</h3>
+    <ul>
+      <li>Mąka: ${(500 * ratio).toFixed(0)} g</li>
+      <li>Woda: ${(250 * ratio).toFixed(0)} ml</li>
+      <li>Olej: ${(2 * ratio).toFixed(1)} łyżki</li>
+      <li>Ziemniaki: ${(400 * ratio).toFixed(0)} g</li>
+      <li>Twaróg: ${(250 * ratio).toFixed(0)} g</li>
+      <li>Cebula: ${(ratio).toFixed(1)} szt.</li>
+    </ul>
+  `;
+}
+
+function answer(correct) {
+  document.getElementById("quizResult").textContent =
+    correct
+    ? "🎉 Brawo! Znasz się na pierogach!"
+    : "❌ Nie tym razem! Spróbuj jeszcze raz.";
+}
+
+function resetQuiz() {
+  document.getElementById("quizResult").textContent = "";
+}
+</script>
+
+</body>
+</html>
